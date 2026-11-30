@@ -48,6 +48,10 @@ Vem do sistema interno da oficina (repo `guilhermehcaguiar/AutoShop-Payables`).
 | Acento (único) | verde `#2ecc71`, texto sobre ele `#102218` |
 | Card de peça (3D) | claro `#f4f3ef`, verde escuro `#15803d` no "SINAL" e no botão |
 
+Todas essas cores (e os cinzas de texto) são tokens no `:root` de `site.css`
+(`--ink-*`, `--card-*`, `--danger`, `--danger-soft`). Use os tokens, não hex soltos.
+Botões e abas têm no mínimo 44px de altura (toque no celular).
+
 - **Logo:** "Atend-Car" em **Sonic Extra Bold**. A fonte é comercial
   (Bitstream), então o arquivo `.otf` **não** vai para o site: o wordmark foi
   convertido em contornos SVG (`assets/atend-car-wordmark.svg`) e está embutido
@@ -75,10 +79,12 @@ atendsite/                      raiz do repositório
     ├── scrollcraft.js/.css     motor da skill scroll-craft (não editar)
     ├── assets/
     │   ├── favicon-atend-car.png
+    │   ├── og-atend-car.png            imagem de compartilhamento (1200×630)
     │   ├── atend-car-wordmark.svg      fonte do path do logo
     │   └── vendor/                     three 0.160.0, Lenis 1.1.13 (+ licenças)
     ├── tools/serve.cjs         servidor local sem dependências
     ├── tools/verify.cjs        teste de fumaça no navegador
+    ├── tools/og.html, og.cjs   fonte e gerador da og-atend-car.png (`node tools/og.cjs`)
     ├── vercel.json, .vercelignore
     ├── package.json            só scripts e playwright-core (dev)
     └── BRIEF.md                brief original (histórico, ver seção 8)
@@ -232,6 +238,8 @@ Registradas em ordem, durante a construção:
 
 - Dono revisar os textos técnicos das peças e do guia preventivo.
 - Teste em celular real (iPhone e Android), principalmente desempenho do 3D.
-- Imagem de compartilhamento (`og:image`) e domínio próprio ainda não existem.
+- Domínio próprio ainda não existe. A `og:image` já existe, mas está com
+  caminho relativo: trocar pela URL absoluta quando houver domínio
+  (comentário no `<head>` do `index.html`).
 - Feriados não entram no "aberto agora".
 - Sem analytics.

@@ -10,6 +10,12 @@
 <meta property="og:title" content="Atend-Car · Ar-condicionado e câmbio automático em Recife">
 <meta property="og:description" content="Especialistas em ar-condicionado automotivo e câmbio automático e CVT. Av. Norte Miguel Arraes de Alencar, 2093, Recife.">
 <meta property="og:locale" content="pt_BR">
+<!-- og:image precisa de URL absoluta: troque pelo endereço completo quando o domínio existir (ex.: https://DOMINIO/assets/og-atend-car.png) -->
+<meta property="og:image" content="assets/og-atend-car.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atend-Car: especialistas em ar-condicionado automotivo e câmbio automático e CVT, em Recife.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-atend-car.png">
 <link rel="apple-touch-icon" href="assets/favicon-atend-car.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,7 +112,8 @@
 
       <div class="side">
         <nav class="sel" aria-label="Sistemas do carro">
-          <h2 class="kicker" id="esp-t">Especialidades</h2>
+          <h2 class="sr-only" id="esp-t">Especialidades: os sistemas que a Atend-Car conserta</h2>
+          <p class="kicker" aria-hidden="true">Especialidades</p>
           <ol>
             <li data-key="cambio">
               <button type="button" aria-pressed="false"><span>Câmbio automático</span></button>
@@ -125,6 +132,7 @@
                 <li><button type="button">Embreagens traseiras</button><div class="pinfo"><p class="pt">Marchas altas e ré</p><p class="ps">Falha em uma marcha específica ou na ré.</p><p class="pd">Revisamos o segundo pacote de embreagens, que completa as combinações de marcha.</p></div></li>
                 <li><button type="button">Eixo de saída</button><div class="pinfo"><p class="pt">Força nas rodas</p><p class="ps">Barulho ou folga ao sair com o carro.</p><p class="pd">Checamos eixo, rolamentos e estrias que levam a força do câmbio até as rodas.</p></div></li>
                 <li><button type="button">Corpo de válvulas</button><div class="pinfo"><p class="pt">Comando hidráulico</p><p class="ps">Trancos, trocas fora de hora ou luz do câmbio acesa no painel.</p><p class="pd">Limpamos e reparamos o corpo de válvulas e os solenoides. Fluido velho é a causa mais comum.</p></div></li>
+                <li><button type="button">Cárter e filtro</button><div class="pinfo"><p class="pt">Fluido do câmbio</p><p class="ps">Fluido escuro, com cheiro de queimado ou com a troca vencida no manual.</p><p class="pd">Trocamos o fluido com a especificação do fabricante e o filtro, nos modelos que têm. É o fluido que lubrifica, resfria e dá a pressão das trocas de marcha.</p></div></li>
               </ul>
             </li>
             <li data-key="cvt">
@@ -444,7 +452,7 @@
       <div class="agendar__grid">
         <div>
           <p class="kicker" data-fade>Agendamento</p>
-          <h2 class="sec-title" data-words>Entre em contato e agende seu serviço.</h2>
+          <h2 class="sec-title" data-words>Agende seu serviço.</h2>
           <p class="sec-lede" data-fade>Marque o que o seu carro está fazendo. A mensagem já vai escrita para o nosso WhatsApp.</p>
 
           <fieldset class="sintomas" data-fade>

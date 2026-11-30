@@ -15,6 +15,19 @@
     window.__lenis = lenis;
     var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
+    // Lenis owns the scroll position, so the browser's own "scroll the focused
+    // element into view" gets undone. Do it here for keyboard users.
+    document.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (!el || !el.getBoundingClientRect || el.closest('.bar, .dock, dialog')) return;
+      try { if (!el.matches(':focus-visible')) return; } catch (_) { /* old browsers: keep going */ }
+      var r = el.getBoundingClientRect();
+      var css = getComputedStyle(document.documentElement);
+      var top = parseFloat(css.getPropertyValue('--bar-h')) || 0;
+      var bottom = innerHeight - (document.querySelector('.dock') ? document.querySelector('.dock').offsetHeight : 0);
+      if (r.top >= top && r.bottom <= bottom) return;
+      lenis.scrollTo(r.top + scrollY - top - Math.max(24, (bottom - top - r.height) / 3), { immediate: true, force: true });
+    });
   }
   function goTo(target) {
     var el = typeof target === 'string' ? document.querySelector(target) : target;

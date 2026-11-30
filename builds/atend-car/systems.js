@@ -186,7 +186,22 @@ function buildCambio(sys) {
   for (let i = 0; i < 4; i++) mesh(cylZ(0.1, 0.42, 20), M.black(), -0.9 + i * 0.6, 0, 0.72, vb);
   part(sys, vb, new THREE.Vector3(0, -1.0, 0.9), { anchor: new THREE.Vector3(0, 0.3, 0) });
 
-  const sh = shadowPlane(9, 4.2, 0.5); sh.position.y = -1.85; sh.userData.noFit = true; root.add(sh);
+  // 9 cárter e filtro: an open steel pan holding the red fluid, the filter sitting in it
+  const pan = new THREE.Group(); pan.position.set(-0.3, -1.86, 0); root.add(pan);
+  const pm = M.painted(), PW = 2.9, PD = 1.3, PH = 0.24, T = 0.04;
+  mesh(rbox(PW, T, PD, 0.015), pm, 0, -PH / 2, 0, pan);
+  mesh(rbox(PW, PH, T, 0.015), pm, 0, 0, PD / 2, pan); mesh(rbox(PW, PH, T, 0.015), pm, 0, 0, -PD / 2, pan);
+  mesh(rbox(T, PH, PD, 0.015), pm, PW / 2, 0, 0, pan); mesh(rbox(T, PH, PD, 0.015), pm, -PW / 2, 0, 0, pan);
+  for (let i = 0; i < 6; i++) { const x = -1.25 + i * 0.5; mesh(cylY(0.035, 0.05, 12), M.steel(), x, PH / 2 + 0.02, PD / 2, pan); mesh(cylY(0.035, 0.05, 12), M.steel(), x, PH / 2 + 0.02, -PD / 2, pan); }
+  const atf = new THREE.MeshStandardMaterial({ color: 0xb3122a, metalness: 0.1, roughness: 0.12, transparent: true, opacity: 0.78 });
+  mesh(new THREE.BoxGeometry(PW - 0.1, 0.12, PD - 0.1), atf, 0, -PH / 2 + 0.08, 0, pan);
+  const filt = new THREE.Group(); filt.position.y = 0.02; pan.add(filt);
+  mesh(rbox(1.5, 0.09, 0.78, 0.03), M.black(), 0, 0, 0, filt);
+  mesh(rbox(1.36, 0.02, 0.64, 0.008), M.plastic(), 0, 0.055, 0, filt);
+  mesh(cylY(0.09, 0.2, 20), M.black(), -0.45, 0.14, 0, filt);
+  part(sys, pan, new THREE.Vector3(0, -1.8, 0.5), { anchor: new THREE.Vector3(0, 0.2, 0), extra: (k) => { filt.position.y = 0.02 + 0.7 * k; } });
+
+  const sh = shadowPlane(9, 4.2, 0.5); sh.position.y = -2.1; sh.userData.noFit = true; root.add(sh);
   sys.view = { wA: 5.6, hA: 3.4, wE: 11.6, hE: 6.4, yaw0: -0.62, yaw1: -0.18, pitch: 0.2, target: new THREE.Vector3(-0.4, 0, 0) };
 }
 
@@ -605,6 +620,12 @@ class Stage {
     if (i === this.sys) { if (i >= 0) this.go(-1); return; }
     this.sys = i; this.part = -1;
     this.items.forEach((li, j) => li.querySelector(':scope > button').setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+    // on phones the tab row scrolls sideways: bring the chosen tab to the middle (row only, never the page)
+    const tab = this.items[i]?.querySelector(':scope > button'), row = tab?.closest('ol');
+    if (tab && row.scrollWidth > row.clientWidth) {
+      const d = tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
+      row.scrollBy({ left: d, behavior: reduce ? 'auto' : 'smooth' });
+    }
     this.section.dataset.open = i >= 0 ? 'true' : 'false';
     this.ptabs.innerHTML = '';
     if (i >= 0) {

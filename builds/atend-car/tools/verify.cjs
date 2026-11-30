@@ -5,9 +5,9 @@
  *   npm run verify
  *
  * Checks: console errors, horizontal overflow, the WhatsApp message builder,
- * every 3D system opening by click and stepping through parts, "Incluir no
- * agendamento", scrolling past the 3D section, touch drag rotating the model,
- * and the guide tabs. Screenshots go to lab/verify/ (git-ignored).
+ * 3D parts matching the HTML list, every 3D system opening by click and
+ * stepping through parts, "Incluir no agendamento", scrolling past the 3D
+ * section, touch drag rotating the model, and the guide tabs. Screenshots go to lab/verify/ (git-ignored).
  *
  * Needs playwright-core (devDependency) and an installed Chrome or Edge.
  * Set BROWSER_PATH to point at another Chromium-based browser.
@@ -59,6 +59,9 @@ const ok = (cond, msg) => { console.log(`${cond ? "  ok " : "FAIL "} ${msg}`); i
 
     ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, "sem rolagem horizontal");
     ok(await page.evaluate(() => !!window.__stage), "cena 3D montada (WebGL)");
+    // each builder's part() calls must match the <li> list of its system in the HTML
+    const mism = await page.evaluate(() => (window.__stage ? window.__stage.subs : []).filter((s) => s.parts.length !== s.data.parts.length).map((s) => `${s.def.key} (3D ${s.parts.length}, HTML ${s.data.parts.length})`));
+    ok(mism.length === 0, `peças do 3D batem com a lista do HTML${mism.length ? ": " + mism.join(", ") : ""}`);
 
     // 3D: open each system by click, step through two parts
     await jump(page, "especialidades");
