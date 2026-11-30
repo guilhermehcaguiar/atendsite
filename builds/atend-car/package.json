@@ -1,0 +1,13 @@
+{
+  "name": "atendcar-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page da oficina Atend-Car (Recife): quem somos, especialidades em 3D, manutenção preventiva e agendamento pelo WhatsApp.",
+  "scripts": {
+    "dev": "node tools/serve.cjs",
+    "verify": "node tools/verify.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

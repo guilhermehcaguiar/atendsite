@@ -1,0 +1,16 @@
+# dependências
+node_modules/
+
+# capturas e testes locais
+lab/
+builds/*/lab/
+
+# Vercel e ambiente
+.vercel/
+.env
+.env.*
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log

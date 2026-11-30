@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atend-Car · Ar-condicionado e câmbio automático em Recife</title>
+<meta name="description" content="Oficina em Recife especialista em ar-condicionado automotivo e câmbio automático e CVT. Também freios e revisão. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#0e121a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atend-Car · Ar-condicionado e câmbio automático em Recife">
+<meta property="og:description" content="Especialistas em ar-condicionado automotivo e câmbio automático e CVT. Av. Norte Miguel Arraes de Alencar, 2093, Recife.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-atend-car.png">
+<link rel="apple-touch-icon" href="assets/favicon-atend-car.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three.module.min.js", "three/addons/": "./assets/vendor/" } }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Atend-Car",
+  "description": "Oficina especialista em ar-condicionado automotivo e câmbio automático e CVT. Também freios e revisão básica.",
+  "telephone": "+55 81 99239-4626",
+  "address": { "@type": "PostalAddress", "streetAddress": "Av. Norte Miguel Arraes de Alencar, 2093", "addressLocality": "Recife", "addressRegion": "PE", "addressCountry": "BR" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "11:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/oficinaatendcar/"]
+}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="0 0 525.1 66"><path fill="currentColor" d="M41 0L34.60 14.50L55.80 14.50C57.50 14.50 58.50 15.40 58.50 16.70C58.50 17.20 58.40 17.50 58.30 17.90L47.80 51.50L33.60 51.50L54.10 24.50L34.40 24.50L0 66L63 66L79.40 9.70C79.70 8.70 79.80 7.70 79.80 6.70C79.80 2.60 77 0 72.40 0ZM115.20 24.50L96.10 24.50L77.30 66L96.40 66ZM134.80 14.50L141.40 0L90.30 0L83.70 14.50ZM116.50 66L152.40 66L159 51.50L142.20 51.50L147.90 39L164.70 39L171.30 24.50L135.40 24.50ZM182.40 0L146.50 0L139.90 14.50L175.80 14.50ZM237.10 11.40C237.90 9.70 238.20 8.30 238.20 7.30C238.20 2.90 234.80 0 228.80 0L194.20 0L187.70 14.50L211.50 14.50C213.80 14.50 215 15.60 215 17.40C215 17.90 214.90 18.40 214.70 18.90L193.30 66L212.30 66ZM183.10 24.50L164.20 66L183.30 66L202.10 24.50ZM297.30 11.40C298.10 9.70 298.50 8.30 298.50 7.20C298.50 2.90 295 0 289 0L254.40 0L247.80 14.50L271.70 14.50C273.90 14.50 275.30 15.70 275.30 17.30C275.30 17.80 275.20 18.30 274.90 18.90L262 47.30C260.50 50.50 258.80 51.50 255.30 51.50L250.10 51.50L262.20 24.50L243.30 24.50L224.40 66L259.30 66C268.70 66 273.30 64.40 276.90 56.40ZM298.70 40L327.70 40L334.70 24.70L305.80 24.70ZM382.30 51.50L360.00 51.50C357.80 51.50 356.50 50.30 356.50 48.70C356.50 48.20 356.60 47.70 356.90 47.10L367.20 24.50L369.70 18.70C370.90 15.80 373.10 14.50 376.40 14.50L397.60 14.50L399.00 11.40C399.80 9.70 400.10 8.30 400.10 7.30C400.10 2.80 396.70 0 390.70 0L372.30 0C363.00 0 358.40 1.30 354.70 9.60L334.30 54.60C333.50 56.30 333.20 57.70 333.20 58.80C333.20 63.10 336.60 66 342.60 66L362.50 66C371.90 66 376.40 64.70 380.10 56.40ZM421.90 0L415.50 14.50L436.70 14.50C438.40 14.50 439.40 15.40 439.40 16.70C439.40 17.20 439.30 17.50 439.20 17.90L428.70 51.50L414.50 51.50L435.00 24.50L415.30 24.50L380.90 66L443.90 66L460.30 9.70C460.60 8.70 460.70 7.70 460.70 6.70C460.70 2.60 457.90 0 453.30 0ZM490.90 42.90L480.60 66L499.20 66L506.90 49.10C507.70 47.40 508.00 45.90 508.00 44.90C508.00 42.40 506.80 40.40 504.60 39L505.20 39C509.80 39 512.10 37.70 513.90 33.80L524.00 11.40C524.80 9.70 525.10 8.40 525.10 7.30C525.10 2.90 521.70 0 515.70 0L481.10 0L474.60 14.30L498.80 14.30C501.00 14.30 502.30 15.60 502.30 17.20C502.30 17.70 502.20 18.20 502.00 18.70L499.30 25L469.80 25L451.10 66L470.20 66L482.90 38.50L487.70 38.50C489.80 38.50 491.20 40 491.20 41.60C491.20 42.10 491.10 42.50 490.90 42.90Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 10.5c.5 1.6 2 3.2 4.5 4l1.2-1.2 1.8.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></symbol>
+</svg>
+
+<a class="skip" href="#quem-somos">Pular para o conteúdo</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#quem-somos" aria-label="Atend-Car, início"><svg viewBox="0 0 525.1 66" aria-hidden="true"><use href="#wordmark"/></svg></a>
+  <nav class="bar__index" aria-label="Seções">
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#preventiva">Preventiva</a>
+    <a href="#agendar">Agendar</a>
+  </nav>
+  <span class="status" data-status>Horário de Recife</span>
+  <a class="btn btn--wa" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+</header>
+
+<main>
+
+  <!-- 1 · QUEM SOMOS -->
+  <section id="quem-somos" class="hero">
+    <div class="hero__far" aria-hidden="true"><div class="blueprint"></div></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <svg class="hero__glyph" viewBox="-4 -4 88 74" aria-hidden="true"><path pathLength="1" d="M41 0L34.60 14.50L55.80 14.50C57.50 14.50 58.50 15.40 58.50 16.70C58.50 17.20 58.400 17.50 58.30 17.90L47.80 51.50L33.60 51.50L54.10 24.50L34.40 24.50L0 66L63 66L79.40 9.70C79.70 8.70 79.80 7.70 79.80 6.70C79.80 2.60 77 0 72.40 0Z"/></svg>
+
+    <div class="hero__inner sc-wrap">
+      <div class="hero__main">
+        <p class="kicker" data-fade>Quem somos</p>
+        <h1 class="hero__mark"><span class="sr-only">Atend-Car</span><svg viewBox="0 0 525.1 66" aria-hidden="true"><use href="#wordmark"/></svg></h1>
+        <p class="hero__claim" data-words>Especialistas em <em>ar-condicionado</em> automotivo e <em>câmbio automático</em> e CVT.</p>
+        <p class="hero__text" data-fade>Na Avenida Norte, em Recife, a Atend-Car abre e conserta os dois sistemas que pouca oficina encara. Reparamos câmbio, fazemos a troca preventiva do fluido e cuidamos do básico do seu carro: freios e revisão.</p>
+        <div class="hero__actions" data-fade>
+          <a class="btn btn--wa btn--lg" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+          <span class="status" data-status>Horário de Recife</span>
+        </div>
+      </div>
+
+      <dl class="ficha" data-fade>
+        <div><dt>Especialidades</dt><dd>Ar-condicionado automotivo<br>Câmbio automático e CVT</dd></div>
+        <div><dt>No câmbio</dt><dd>Reparo completo<small>e troca preventiva do fluido</small></dd></div>
+        <div><dt>Também fazemos</dt><dd>Freios e revisão básica</dd></div>
+        <div><dt>Endereço</dt><dd>Av. Norte Miguel Arraes de Alencar, 2093<small>Recife, PE</small></dd></div>
+        <div><dt>Horário</dt><dd>Segunda a sexta, 8h às 17h<small>Sábado, 8h às 11h</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2 · ESPECIALIDADES: um carro, cinco sistemas -->
+  <section id="especialidades" class="stage" aria-labelledby="esp-t" data-open="false">
+    <div class="stage__inner">
+      <div class="blueprint" aria-hidden="true"></div>
+      <canvas class="stage__canvas" role="img" aria-label="Carro em 3D. Ao escolher um sistema, a carroceria fica transparente e o sistema sai do carro e se desmonta peça por peça."></canvas>
+      <svg class="stage__lead" aria-hidden="true"><polyline points="0,0 0,0"/><circle r="12"/><circle r="4"/></svg>
+      <p class="stage__touch" aria-hidden="true"><svg><use href="#i-drag"/></svg>Arraste para girar</p>
+
+      <div class="side">
+        <nav class="sel" aria-label="Sistemas do carro">
+          <h2 class="kicker" id="esp-t">Especialidades</h2>
+          <ol>
+            <li data-key="cambio">
+              <button type="button" aria-pressed="false"><span>Câmbio automático</span></button>
+              <div class="sel-info">
+                <p class="info__label">Câmbio automático</p>
+                <h3 class="info__title">Reparo de câmbio</h3>
+                <div class="info__sinal"><b>Sinal</b><p>Tranco na troca de marcha, demora para engatar ou patina.</p></div>
+                <p class="info__desc">Somos reparadores de câmbio: desmontamos, achamos a peça com defeito e montamos de novo. Para prevenir, fazemos a troca do fluido.</p>
+              </div>
+                          <ul class="parts">
+                <li><button type="button">Carcaça</button><div class="pinfo"><p class="pt">Vazamento de fluido</p><p class="ps">Mancha de óleo avermelhado embaixo do carro.</p><p class="pd">Trocamos retentores e juntas da carcaça e completamos com o fluido certo para o seu câmbio.</p></div></li>
+                <li><button type="button">Conversor de torque</button><div class="pinfo"><p class="pt">Trepidação e patinação</p><p class="ps">Trepida em velocidade constante ou o giro sobe sem o carro andar.</p><p class="pd">Avaliamos o conversor e a embreagem de travamento dele, e reparamos ou substituímos.</p></div></li>
+                <li><button type="button">Bomba de óleo</button><div class="pinfo"><p class="pt">Pressão do fluido</p><p class="ps">Demora para engatar o D ou o R, principalmente com o motor frio.</p><p class="pd">Verificamos a pressão da bomba, que alimenta todo o câmbio.</p></div></li>
+                <li><button type="button">Embreagens</button><div class="pinfo"><p class="pt">Trocas de marcha</p><p class="ps">Tranco nas trocas ou marcha que patina.</p><p class="pd">No reparo, trocamos os discos de fricção e as lâminas gastas.</p></div></li>
+                <li><button type="button">Conjunto planetário</button><div class="pinfo"><p class="pt">Engrenagens</p><p class="ps">Ruído que muda conforme a marcha engatada.</p><p class="pd">Inspecionamos sol, satélites e coroa e substituímos as engrenagens danificadas.</p></div></li>
+                <li><button type="button">Embreagens traseiras</button><div class="pinfo"><p class="pt">Marchas altas e ré</p><p class="ps">Falha em uma marcha específica ou na ré.</p><p class="pd">Revisamos o segundo pacote de embreagens, que completa as combinações de marcha.</p></div></li>
+                <li><button type="button">Eixo de saída</button><div class="pinfo"><p class="pt">Força nas rodas</p><p class="ps">Barulho ou folga ao sair com o carro.</p><p class="pd">Checamos eixo, rolamentos e estrias que levam a força do câmbio até as rodas.</p></div></li>
+                <li><button type="button">Corpo de válvulas</button><div class="pinfo"><p class="pt">Comando hidráulico</p><p class="ps">Trancos, trocas fora de hora ou luz do câmbio acesa no painel.</p><p class="pd">Limpamos e reparamos o corpo de válvulas e os solenoides. Fluido velho é a causa mais comum.</p></div></li>
+              </ul>
+            </li>
+            <li data-key="cvt">
+              <button type="button" aria-pressed="false"><span>CVT</span></button>
+              <div class="sel-info">
+                <p class="info__label">Câmbio CVT</p>
+                <h3 class="info__title">Polias e correia de aço</h3>
+                <div class="info__sinal"><b>Sinal</b><p>Solavanco, zunido ou sensação de patinar.</p></div>
+                <p class="info__desc">As duas polias abrem e fecham e a correia sobe e desce entre elas. Avaliamos o conjunto, reparamos e trocamos o fluido do CVT.</p>
+              </div>
+                          <ul class="parts">
+                <li><button type="button">Carcaça</button><div class="pinfo"><p class="pt">Fluido do CVT</p><p class="ps">Fluido escuro ou com a troca vencida.</p><p class="pd">Trocamos o fluido específico do CVT, que é diferente do fluido de câmbio automático comum.</p></div></li>
+                <li><button type="button">Polia motora</button><div class="pinfo"><p class="pt">Polias</p><p class="ps">Solavanco ao acelerar.</p><p class="pd">Avaliamos as faces das polias, que desgastam junto com a correia.</p></div></li>
+                <li><button type="button">Polia movida</button><div class="pinfo"><p class="pt">Relação de marcha</p><p class="ps">Giro alto e carro sem força.</p><p class="pd">Verificamos a polia movida e a pressão que controla a relação.</p></div></li>
+                <li><button type="button">Correia de aço</button><div class="pinfo"><p class="pt">Correia</p><p class="ps">Zunido que aumenta com a velocidade.</p><p class="pd">No reparo do CVT, substituímos a correia de aço quando ela está gasta.</p></div></li>
+              </ul>
+            </li>
+            <li data-key="ar">
+              <button type="button" aria-pressed="false"><span>Ar-condicionado</span></button>
+              <div class="sel-info">
+                <p class="info__label">Ar-condicionado</p>
+                <h3 class="info__title">Ar que volta a gelar</h3>
+                <div class="info__sinal"><b>Sinal</b><p>Ar fraco, só ventila, ou gela e depois para.</p></div>
+                <p class="info__desc">Diagnosticamos o circuito inteiro, do compressor ao evaporador, e reparamos a parte que falhou. O gás sai quente do compressor e volta frio do evaporador.</p>
+              </div>
+                          <ul class="parts">
+                <li><button type="button">Compressor</button><div class="pinfo"><p class="pt">Coração do sistema</p><p class="ps">Barulho ao ligar o ar e ar que não gela.</p><p class="pd">Comprime o gás e faz ele circular. Testamos embreagem, pressão e vazamentos do compressor.</p></div></li>
+                <li><button type="button">Condensador</button><div class="pinfo"><p class="pt">Troca de calor</p><p class="ps">Gela pouco no trânsito parado.</p><p class="pd">Fica na frente do radiador e tira o calor do gás. Verificamos sujeira, amassados e vazamentos.</p></div></li>
+                <li><button type="button">Filtro secador</button><div class="pinfo"><p class="pt">Umidade no sistema</p><p class="ps">Gela e depois para de gelar.</p><p class="pd">Segura a umidade e a sujeira do gás. Trocamos sempre que o sistema é aberto.</p></div></li>
+                <li><button type="button">Válvula de expansão</button><div class="pinfo"><p class="pt">Controle do gás</p><p class="ps">Ar oscilando entre frio e morno.</p><p class="pd">Controla quanto gás entra no evaporador. Diagnosticamos entupimento e travamento.</p></div></li>
+                <li><button type="button">Evaporador</button><div class="pinfo"><p class="pt">Ar frio na cabine</p><p class="ps">Cheiro ruim ou água pingando dentro do carro.</p><p class="pd">Fica atrás do painel e gela o ar da cabine. Fazemos limpeza e reparo de vazamentos.</p></div></li>
+              </ul>
+            </li>
+            <li data-key="freios">
+              <button type="button" aria-pressed="false"><span>Freios</span></button>
+              <div class="sel-info">
+                <p class="info__label">Freios</p>
+                <h3 class="info__title">Frear sem susto</h3>
+                <div class="info__sinal"><b>Sinal</b><p>Chiado, pedal baixo ou o carro puxando para um lado.</p></div>
+                <p class="info__desc">Revisamos pinça, pastilhas e disco e trocamos o que estiver gasto.</p>
+              </div>
+                          <ul class="parts">
+                <li><button type="button">Pinça</button><div class="pinfo"><p class="pt">Pinça de freio</p><p class="ps">Carro puxando para um lado ao frear.</p><p class="pd">Revisamos pistões e guias da pinça para ela apertar por igual.</p></div></li>
+                <li><button type="button">Pastilhas</button><div class="pinfo"><p class="pt">Troca de pastilhas</p><p class="ps">Chiado ao frear.</p><p class="pd">Trocamos as pastilhas antes que elas gastem o disco.</p></div></li>
+                <li><button type="button">Disco</button><div class="pinfo"><p class="pt">Disco de freio</p><p class="ps">Pedal trepidando ao frear.</p><p class="pd">Medimos o disco e trocamos quando ele está empenado ou fino demais.</p></div></li>
+                <li><button type="button">Cubo de roda</button><div class="pinfo"><p class="pt">Cubo e rolamento</p><p class="ps">Ronco que aumenta com a velocidade.</p><p class="pd">Verificamos o rolamento e o cubo, onde o disco fica preso.</p></div></li>
+              </ul>
+            </li>
+            <li data-key="revisao">
+              <button type="button" aria-pressed="false"><span>Revisão</span></button>
+              <div class="sel-info">
+                <p class="info__label">Manutenção básica</p>
+                <h3 class="info__title">Revisão em dia</h3>
+                <div class="info__sinal"><b>Sinal</b><p>Passou do prazo ou da quilometragem da troca de óleo.</p></div>
+                <p class="info__desc">Troca de óleo e dos filtros: óleo, ar, combustível e ar-condicionado. E checagem dos itens de segurança do carro.</p>
+              </div>
+                          <ul class="parts">
+                <li><button type="button">Óleo do motor</button><div class="pinfo"><p class="pt">Troca de óleo</p><p class="ps">Passou do prazo ou da quilometragem da troca.</p><p class="pd">Trocamos o óleo com a especificação do fabricante do seu carro.</p></div></li>
+                <li><button type="button">Filtro de óleo</button><div class="pinfo"><p class="pt">Filtro de óleo</p><p class="ps">Deve ser trocado junto com o óleo.</p><p class="pd">Segura as impurezas do óleo. Óleo novo com filtro velho perde a proteção.</p></div></li>
+                <li><button type="button">Filtro de ar</button><div class="pinfo"><p class="pt">Filtro de ar do motor</p><p class="ps">Carro sem força e consumo maior.</p><p class="pd">Garante ar limpo para o motor. Trocamos na revisão.</p></div></li>
+                <li><button type="button">Filtro de combustível</button><div class="pinfo"><p class="pt">Filtro de combustível</p><p class="ps">Falhas e engasgos ao acelerar.</p><p class="pd">Segura a sujeira do combustível antes que ela chegue aos bicos injetores.</p></div></li>
+                <li><button type="button">Filtro de ar-condicionado</button><div class="pinfo"><p class="pt">Filtro de cabine</p><p class="ps">Cheiro ruim e ar fraco nas saídas.</p><p class="pd">Filtra o ar que entra na cabine. Trocado na revisão, deixa o ar do carro mais limpo.</p></div></li>
+              </ul>
+            </li>
+          </ol>
+          <div class="ptabs" aria-label="Peças do sistema"></div>
+        </nav>
+
+        <article class="info">
+          <button type="button" class="info__close" aria-label="Voltar ao carro" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          <div class="info__swap" aria-live="polite">
+            <div class="info__slide">
+              <p class="info__label">Escolha um sistema</p>
+              <h3 class="info__title">Por dentro do seu carro</h3>
+              <p class="info__desc">Toque em um sistema acima. Ele sai do carro e você vê cada peça, o sinal de defeito e o que a gente faz.</p>
+            </div>
+          </div>
+          <div class="info__foot" hidden>
+            <button type="button" class="info__add" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Incluir no agendamento</span></button>
+            <div class="info__nav">
+              <button type="button" data-prev aria-label="Peça anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="info__count"></span>
+              <button type="button" data-next aria-label="Próxima peça"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · MANUTENÇÃO PREVENTIVA -->
+  <section id="preventiva" class="prev" aria-labelledby="prev-t">
+    <div class="sc-wrap">
+      <p class="kicker" data-fade>Manutenção preventiva</p>
+      <h2 class="sec-title" id="prev-t" data-words>Cuidar antes de quebrar.</h2>
+      <p class="sec-lede" data-fade>Os sistemas do carro dão sinais aos poucos. Escolha um sistema e veja por que a manutenção importa, os sinais de que está na hora e o que a gente faz.</p>
+
+      <div class="guia" data-fade>
+        <div class="guia__tabs" role="tablist" aria-label="Escolha o sistema">
+          <button type="button" role="tab" id="gt-cambio" aria-controls="gp-cambio" aria-selected="true" tabindex="0">Câmbio automático</button>
+          <button type="button" role="tab" id="gt-cvt" aria-controls="gp-cvt" aria-selected="false" tabindex="-1">CVT</button>
+          <button type="button" role="tab" id="gt-ar" aria-controls="gp-ar" aria-selected="false" tabindex="-1">Ar-condicionado</button>
+          <button type="button" role="tab" id="gt-freios" aria-controls="gp-freios" aria-selected="false" tabindex="-1">Freios</button>
+          <button type="button" role="tab" id="gt-motor" aria-controls="gp-motor" aria-selected="false" tabindex="-1">Motor e filtros</button>
+        </div>
+        <div class="guia__panel" role="tabpanel" id="gp-cambio" aria-labelledby="gt-cambio">
+          <div class="guia__top">
+            <div class="guia__q">
+              <p class="prev__tag">Câmbio automático</p>
+              <h3>Por que trocar o óleo do câmbio?</h3>
+              <p>O fluido do câmbio não serve só para lubrificar. Ele resfria as peças, e é a pressão dele que fecha as embreagens e faz cada troca de marcha. Com o tempo e o calor, ele perde essas propriedades e acumula os resíduos do próprio desgaste do câmbio.</p>
+            </div>
+            <ol class="prev__points">
+              <li><b>Lubrifica</b><span>Protege engrenagens, rolamentos e embreagens do atrito.</span></li>
+              <li><b>Resfria</b><span>Tira de dentro do câmbio o calor das trocas de marcha.</span></li>
+              <li><b>Comanda</b><span>Leva a pressão que engata cada marcha pelo corpo de válvulas.</span></li>
+              <li><b>Limpa</b><span>Carrega os resíduos do desgaste para longe das válvulas.</span></li>
+            </ol>
+          </div>
+          <div class="guia__cols">
+            <div class="guia__col">
+              <h4>Sinais de que está na hora</h4>
+              <ul class="guia__list guia__list--sinal">
+                <li>Trocas mais duras ou com tranco</li>
+                <li>Demora para engatar o D ou o R</li>
+                <li>Fluido escuro ou com cheiro de queimado</li>
+                <li>Passou do prazo indicado no manual</li>
+              </ul>
+            </div>
+            <div class="guia__col">
+              <h4>O que fazemos na preventiva</h4>
+              <ul class="guia__list guia__list--faz">
+                <li>Troca do fluido com a especificação do fabricante</li>
+                <li>Troca do filtro do câmbio, nos modelos que têm</li>
+                <li>Verificação de vazamentos</li>
+                <li>Teste de rodagem para conferir as trocas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prev__vs">
+            <div class="is-ok"><b>Em dia</b><p>Trocas macias, câmbio trabalhando frio e peças durando mais.</p></div>
+            <div class="is-bad"><b>Se esperar quebrar</b><p>Mais atrito e calor, válvulas sujas, trancos e patinação. O próximo passo costuma ser abrir o câmbio.</p></div>
+          </div>
+          <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+        </div>
+        <div class="guia__panel" role="tabpanel" id="gp-cvt" aria-labelledby="gt-cvt" hidden>
+          <div class="guia__top">
+            <div class="guia__q">
+              <p class="prev__tag">CVT</p>
+              <h3>O CVT precisa de um cuidado próprio</h3>
+              <p>No CVT, é a pressão do fluido que faz as polias apertarem a correia de aço. Por isso ele usa um fluido específico: o de câmbio automático comum não serve. Fluido vencido deixa a correia escorregar e risca as polias.</p>
+            </div>
+            <ol class="prev__points">
+              <li><b>Aperta</b><span>A pressão do fluido fecha as polias sobre a correia.</span></li>
+              <li><b>Lubrifica</b><span>Reduz o atrito entre correia e polias.</span></li>
+              <li><b>Resfria</b><span>Tira o calor gerado pelo trabalho da correia.</span></li>
+              <li><b>Protege</b><span>Evita o desgaste das faces das polias.</span></li>
+            </ol>
+          </div>
+          <div class="guia__cols">
+            <div class="guia__col">
+              <h4>Sinais de que está na hora</h4>
+              <ul class="guia__list guia__list--sinal">
+                <li>Zunido que aumenta com a velocidade</li>
+                <li>Solavanco ao sair com o carro</li>
+                <li>Giro alto e carro sem força</li>
+                <li>Passou do prazo indicado no manual</li>
+              </ul>
+            </div>
+            <div class="guia__col">
+              <h4>O que fazemos na preventiva</h4>
+              <ul class="guia__list guia__list--faz">
+                <li>Troca do fluido específico do CVT</li>
+                <li>Verificação de vazamentos</li>
+                <li>Teste de rodagem para conferir a aceleração</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prev__vs">
+            <div class="is-ok"><b>Em dia</b><p>Correia firme nas polias e aceleração suave.</p></div>
+            <div class="is-bad"><b>Se esperar quebrar</b><p>Correia escorregando, polias riscadas e reparo do CVT.</p></div>
+          </div>
+          <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+        </div>
+        <div class="guia__panel" role="tabpanel" id="gp-ar" aria-labelledby="gt-ar" hidden>
+          <div class="guia__top">
+            <div class="guia__q">
+              <p class="prev__tag">Ar-condicionado</p>
+              <h3>Ar-condicionado também tem manutenção</h3>
+              <p>O sistema é fechado, mas perde gás aos poucos por pequenos vazamentos. Junto com o gás circula o óleo que lubrifica o compressor. Com menos gás, o ar gela menos e o compressor trabalha forçado.</p>
+            </div>
+            <ol class="prev__points">
+              <li><b>Compressor</b><span>Comprime o gás e faz o sistema circular.</span></li>
+              <li><b>Condensador</b><span>Tira o calor do gás na frente do carro.</span></li>
+              <li><b>Evaporador</b><span>Gela o ar que entra na cabine.</span></li>
+              <li><b>Filtro de cabine</b><span>Segura poeira e sujeira do ar que você respira.</span></li>
+            </ol>
+          </div>
+          <div class="guia__cols">
+            <div class="guia__col">
+              <h4>Sinais de que está na hora</h4>
+              <ul class="guia__list guia__list--sinal">
+                <li>Ar menos gelado do que antes</li>
+                <li>Cheiro ruim ao ligar o ar</li>
+                <li>Ar fraco nas saídas</li>
+                <li>Barulho quando o ar liga</li>
+              </ul>
+            </div>
+            <div class="guia__col">
+              <h4>O que fazemos na preventiva</h4>
+              <ul class="guia__list guia__list--faz">
+                <li>Troca do filtro de cabine</li>
+                <li>Limpeza do evaporador e das saídas de ar</li>
+                <li>Verificação de vazamentos e da pressão do gás</li>
+                <li>Teste do compressor</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prev__vs">
+            <div class="is-ok"><b>Em dia</b><p>Ar gelando rápido e compressor poupado.</p></div>
+            <div class="is-bad"><b>Se esperar quebrar</b><p>Compressor forçado e risco de travar, que é o reparo mais caro do sistema.</p></div>
+          </div>
+          <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+        </div>
+        <div class="guia__panel" role="tabpanel" id="gp-freios" aria-labelledby="gt-freios" hidden>
+          <div class="guia__top">
+            <div class="guia__q">
+              <p class="prev__tag">Freios</p>
+              <h3>Freio não pode esperar quebrar</h3>
+              <p>Pastilhas e discos se desgastam a cada frenagem. O fluido de freio absorve umidade com o tempo e perde eficiência. Trocar no ponto certo é segurança e também economia.</p>
+            </div>
+            <ol class="prev__points">
+              <li><b>Pastilhas</b><span>Apertam o disco e são a peça que mais gasta.</span></li>
+              <li><b>Discos</b><span>Giram com a roda e recebem o atrito das pastilhas.</span></li>
+              <li><b>Fluido</b><span>Leva a força do pedal até as pinças.</span></li>
+              <li><b>Pinças</b><span>Empurram as pastilhas contra o disco.</span></li>
+            </ol>
+          </div>
+          <div class="guia__cols">
+            <div class="guia__col">
+              <h4>Sinais de que está na hora</h4>
+              <ul class="guia__list guia__list--sinal">
+                <li>Chiado ao frear</li>
+                <li>Pedal baixo ou mole</li>
+                <li>Pedal ou volante trepidando ao frear</li>
+                <li>Carro puxando para um lado</li>
+              </ul>
+            </div>
+            <div class="guia__col">
+              <h4>O que fazemos na preventiva</h4>
+              <ul class="guia__list guia__list--faz">
+                <li>Medição de pastilhas e discos</li>
+                <li>Troca das pastilhas no ponto certo</li>
+                <li>Troca do fluido de freio</li>
+                <li>Revisão das pinças</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prev__vs">
+            <div class="is-ok"><b>Em dia</b><p>Frenagem firme e disco preservado.</p></div>
+            <div class="is-bad"><b>Se esperar quebrar</b><p>Pastilha no fim risca o disco, e a troca fica maior. Fluido velho deixa o pedal mole.</p></div>
+          </div>
+          <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+        </div>
+        <div class="guia__panel" role="tabpanel" id="gp-motor" aria-labelledby="gt-motor" hidden>
+          <div class="guia__top">
+            <div class="guia__q">
+              <p class="prev__tag">Motor e filtros</p>
+              <h3>Revisão: óleo e filtros em dia</h3>
+              <p>O óleo protege as peças internas do motor do atrito e do calor. Os filtros seguram a sujeira do óleo, do ar que o motor respira, do combustível e do ar que entra na cabine.</p>
+            </div>
+            <ol class="prev__points">
+              <li><b>Óleo do motor</b><span>Lubrifica e resfria as peças internas.</span></li>
+              <li><b>Filtro de óleo</b><span>Segura as impurezas que circulam no óleo.</span></li>
+              <li><b>Filtro de ar</b><span>Garante ar limpo para o motor.</span></li>
+              <li><b>Filtro de combustível</b><span>Protege os bicos injetores da sujeira.</span></li>
+              <li><b>Filtro de cabine</b><span>Deixa o ar de dentro do carro mais limpo.</span></li>
+            </ol>
+          </div>
+          <div class="guia__cols">
+            <div class="guia__col">
+              <h4>Sinais de que está na hora</h4>
+              <ul class="guia__list guia__list--sinal">
+                <li>Passou do prazo ou da quilometragem da troca</li>
+                <li>Luz de óleo acesa no painel</li>
+                <li>Consumo de combustível maior</li>
+                <li>Falhas e engasgos ao acelerar</li>
+              </ul>
+            </div>
+            <div class="guia__col">
+              <h4>O que fazemos na preventiva</h4>
+              <ul class="guia__list guia__list--faz">
+                <li>Troca de óleo com a especificação do fabricante</li>
+                <li>Troca dos filtros de óleo, ar, combustível e cabine</li>
+                <li>Checagem dos itens de segurança</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prev__vs">
+            <div class="is-ok"><b>Em dia</b><p>Motor protegido, mais economia e menos surpresa.</p></div>
+            <div class="is-bad"><b>Se esperar quebrar</b><p>Óleo velho perde a proteção e acelera o desgaste do motor.</p></div>
+          </div>
+          <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+        </div>
+      </div>
+
+      <div class="prev__cta" data-fade>
+        <p>Não sabe quando foi a última troca? A gente confere para você.</p>
+        <a class="btn btn--wa btn--lg" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · AGENDAR -->
+  <section id="agendar" class="agendar">
+    <div class="sc-wrap">
+      <div class="agendar__grid">
+        <div>
+          <p class="kicker" data-fade>Agendamento</p>
+          <h2 class="sec-title" data-words>Entre em contato e agende seu serviço.</h2>
+          <p class="sec-lede" data-fade>Marque o que o seu carro está fazendo. A mensagem já vai escrita para o nosso WhatsApp.</p>
+
+          <fieldset class="sintomas" data-fade>
+            <legend>Serviço</legend>
+            <div class="chips" id="servicos">
+              <button type="button" class="chip" aria-pressed="false" data-key="cambio" data-svc="câmbio automático">Câmbio automático</button>
+              <button type="button" class="chip" aria-pressed="false" data-key="cvt" data-svc="CVT">CVT</button>
+              <button type="button" class="chip" aria-pressed="false" data-key="ar" data-svc="ar-condicionado">Ar-condicionado</button>
+              <button type="button" class="chip" aria-pressed="false" data-key="freios" data-svc="freios">Freios</button>
+              <button type="button" class="chip" aria-pressed="false" data-key="revisao" data-svc="revisão">Revisão</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="sintomas" data-fade>
+            <legend>O que o carro está fazendo? (opcional)</legend>
+            <div class="chips" id="chips">
+              <button type="button" class="chip" aria-pressed="false" data-msg="o ar-condicionado não está gelando">Ar não gela</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="o ar-condicionado está fraco ou oscilando">Ar fraco ou oscilando</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="tranco na troca de marcha">Tranco na troca de marcha</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="o câmbio está patinando ou demorando a engatar">Câmbio patinando</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="o CVT está com solavanco ou zunido">CVT com solavanco ou zunido</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="o freio está fazendo barulho ou o pedal está diferente">Freio com barulho</button>
+            </div>
+          </fieldset>
+
+          <div class="campo" data-fade>
+            <label for="modelo">Carro (opcional)</label>
+            <input id="modelo" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: Corolla 2018">
+          </div>
+
+          <div class="mensagem" data-fade>
+            <p>Mensagem</p>
+            <output id="msg" for="chips modelo" aria-live="polite">Olá, Atend-Car! Gostaria de agendar um serviço.</output>
+          </div>
+
+          <div class="agendar__send" data-fade>
+            <a class="btn btn--wa btn--lg" id="enviar" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+          </div>
+        </div>
+
+        <aside class="placa" aria-label="Endereço e horário" data-fade>
+          <div>
+            <h3>Endereço</h3>
+            <address>Av. Norte Miguel Arraes de Alencar, 2093<br>Recife, PE</address>
+            <div class="links">
+              <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Miguel%20Arraes%20de%20Alencar%2C%202093%2C%20Recife%20-%20PE" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Abrir rota</a>
+              <a class="btn btn--ghost" href="https://www.instagram.com/oficinaatendcar/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@oficinaatendcar</a>
+            </div>
+          </div>
+          <div>
+            <h3>Horário</h3>
+            <table>
+              <tbody id="horario">
+                <tr data-days="1,2,3,4,5"><td>Segunda a sexta</td><td>8h às 17h</td></tr>
+                <tr data-days="6"><td>Sábado</td><td>8h às 11h</td></tr>
+                <tr data-days="0"><td>Domingo</td><td>Fechado</td></tr>
+              </tbody>
+            </table>
+            <p class="status" data-status>Horário de Recife</p>
+          </div>
+          <div>
+            <h3>WhatsApp</h3>
+            <p><a class="link-green" href="https://wa.me/5581992394626" target="_blank" rel="noopener">(81) 99239-4626</a></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="fim">
+        <div class="fim__mark" role="img" aria-label="Atend-Car"><svg viewBox="0 0 525.1 66" aria-hidden="true"><use href="#wordmark"/></svg></div>
+        <div class="fim__foot">
+          <span>Atend-Car · Oficina mecânica · Recife, PE</span>
+          <span>Ar-condicionado · Câmbio automático e CVT · Freios · Revisão</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="dock" id="dock">
+  <button class="btn btn--ghost btn--icon" type="button" id="abrir-indice" aria-haspopup="dialog" aria-controls="indice" aria-label="Seções"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a class="btn btn--ghost btn--icon" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Miguel%20Arraes%20de%20Alencar%2C%202093%2C%20Recife%20-%20PE" target="_blank" rel="noopener" aria-label="Abrir rota no mapa"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+  <a class="btn btn--wa" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+</div>
+
+<dialog class="sheet" id="indice" aria-label="Seções">
+  <div class="sheet__head">
+    <span class="kicker">Seções</span>
+    <button class="sheet__close" type="button" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav>
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#preventiva">Manutenção preventiva</a>
+    <a href="#agendar">Agendar</a>
+  </nav>
+</dialog>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="site.js"></script>
+<script type="module" src="systems.js"></script>
+</body>
+</html>
