@@ -480,6 +480,64 @@ img, svg { display: block; }
   .fim { margin-top: var(--sc-8); }
 }
 
+/* ======================================================= como funciona == */
+.como { padding: var(--sc-9) 0 0; }
+.passos { margin-top: var(--sc-8); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sc-6); counter-reset: passo; }
+.passos li { padding-top: var(--sc-5); border-top: 1px solid var(--border-2); counter-increment: passo; }
+.passos b { display: flex; align-items: baseline; gap: 10px; font: 800 var(--sc-t-lg)/1.1 var(--sc-font-display); font-stretch: 108%; }
+.passos b::before { content: counter(passo); color: var(--green); }
+.passos span { display: block; margin-top: 10px; font-size: var(--sc-t-sm); line-height: 1.6; color: var(--ink-2); }
+.google { margin-top: var(--sc-8); padding: var(--sc-6) var(--sc-7); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sc-6) var(--sc-8); border-radius: 18px; background: var(--sc-surface); border: 1px solid var(--border); }
+.google__nota { display: flex; align-items: center; gap: var(--sc-4); font-size: var(--sc-t-sm); line-height: 1.45; }
+.google__nota b { font: 800 var(--sc-t-2xl)/1 var(--sc-font-display); letter-spacing: -0.03em; }
+.google__nota small { display: block; color: var(--sc-ink-soft); font-size: var(--sc-t-xs); }
+.google__fala { margin: 0; }
+.google__fala p { font-size: var(--sc-t-lg); line-height: 1.4; text-wrap: balance; }
+.google__fala footer { margin-top: 6px; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+.como .prev__cta { margin-top: var(--sc-7); }
+
+.fechado { flex-basis: 100%; font-size: var(--sc-t-sm); line-height: 1.5; color: var(--ink-2); }
+.agendar__send .fechado { margin-top: var(--sc-3); }
+.guia__mais { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: var(--sc-3); color: var(--green); font-weight: 600; font-size: var(--sc-t-sm); text-underline-offset: 4px; }
+.guia__mais svg { width: 16px; height: 16px; flex: none; }
+.fim__links { display: flex; flex-wrap: wrap; gap: 0 var(--sc-5); }
+.fim__links a, .fim__links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; color: var(--sc-ink-soft); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.fim__links [hidden] { display: none; }
+.fim__foot { align-items: center; }
+
+/* ================================================= speciality pages == */
+.esp-top { position: relative; padding: calc(var(--bar-h) + var(--sc-9)) 0 var(--sc-8); }
+.esp-top .blueprint { mask-image: linear-gradient(#000, transparent); -webkit-mask-image: linear-gradient(#000, transparent); }
+.esp-top .sc-wrap { position: relative; }
+.esp .guia__panel { animation: none; margin-top: 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.esp .guia__panel + .guia__panel { margin-top: var(--sc-6); }
+.guia__q h2 { margin-top: var(--sc-3); font: 800 var(--sc-t-2xl)/1.02 var(--sc-font-display); font-stretch: 108%; letter-spacing: -0.03em; text-wrap: balance; }
+.guia__col h3 { font: 700 var(--sc-t-xs)/1 var(--sc-font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sc-ink-soft); }
+.esp__local { margin-top: var(--sc-6); font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+
+/* cookie question: same weight for yes and no */
+.cookies { position: fixed; z-index: var(--sc-z-chrome); left: var(--sc-gutter); bottom: calc(var(--dock-h) + 16px); width: min(25rem, calc(100vw - 2 * var(--sc-gutter))); box-sizing: border-box; padding: var(--sc-5); border-radius: 16px; background: var(--sc-surface); border: 1px solid var(--border-2); box-shadow: 0 24px 50px -24px #000; font-size: var(--sc-t-sm); line-height: 1.5; }
+.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: var(--sc-4); }
+
+.dock .btn--icon span { display: none; }
+@media (max-width: 1080px) {
+  .passos { grid-template-columns: 1fr 1fr; }
+  .google { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 860px) {
+  .hero__actions .status { display: none; } /* the bar already shows it */
+  .dock[data-solo="true"] { grid-template-columns: 1fr 1fr; }
+  .dock[data-solo="true"] .btn--wa { display: none; }
+  .dock[data-solo="true"] .btn--icon { width: auto; }
+  .dock[data-solo="true"] .btn--icon span { display: inline; }
+  .como { padding-top: var(--sc-8); }
+  .google { padding: var(--sc-5); }
+  .google .btn { width: 100%; box-sizing: border-box; }
+  .guia__q h2 { font-size: var(--sc-t-xl); }
+  .esp-top { padding: calc(var(--bar-h) + var(--sc-7)) 0 var(--sc-7); }
+}
+@media (max-width: 560px) { .passos { grid-template-columns: 1fr; gap: var(--sc-5); } }
+
 /* ===================================================== reduced motion == */
 @media (prefers-reduced-motion: reduce) {
   .js [data-fade] { transform: none; transition-duration: 0.3s; }

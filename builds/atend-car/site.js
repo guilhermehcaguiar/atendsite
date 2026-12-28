@@ -106,6 +106,7 @@
   function message() {
     var picked = chips.filter(on).map(function (c) { return c.dataset.msg; });
     var services = svcs.filter(on).map(function (c) { return c.dataset.svc; });
+    if (!svcs.length && document.body.dataset.svc) services = [document.body.dataset.svc]; // speciality pages
     var car = modelo && modelo.value.trim();
     var lines = ['Olá, Atend-Car! Gostaria de agendar um serviço.'];
     if (services.length) lines.push('Serviço: ' + services.join(', ') + '.');
@@ -151,6 +152,9 @@
     else if (n.day >= 5 || n.day === 0) text = 'Fechado · abre segunda às 8h';
     else text = 'Fechado · abre amanhã às 8h';
     $$('[data-status]').forEach(function (el) { el.textContent = text; el.dataset.open = open ? 'true' : 'false'; });
+    // before 8h on a weekday the answer comes the same day
+    var reply = 'Pode mandar agora. Respondemos ' + (c && n.min < 480 ? 'hoje' : 'no próximo dia útil') + ', a partir das 8h.';
+    $$('[data-fechado]').forEach(function (el) { el.hidden = !!open; if (el.textContent !== reply) el.textContent = reply; });
     $$('#horario tr').forEach(function (tr) { tr.dataset.today = tr.dataset.days.split(',').indexOf(String(n.day)) > -1 ? 'true' : 'false'; });
   }
   status(); setInterval(status, 60000);
@@ -186,6 +190,86 @@
     ['quem-somos', 'especialidades', 'preventiva', 'agendar'].forEach(function (id) { var s = document.getElementById(id); if (s) nio.observe(s); });
     var dock = $('#dock'), send = $('#enviar');
     if (dock && send) new IntersectionObserver(function (en) { dock.dataset.hidden = en[0].isIntersecting ? 'true' : 'false'; }).observe(send);
+    // while the main button is on screen the dock drops its copy of it
+    var main = $('[data-cta-main]');
+    if (dock && main) new IntersectionObserver(function (en) { dock.dataset.solo = en[0].isIntersecting ? 'true' : 'false'; }).observe(main);
+  }
+
+  /* ----------------------------------------------- 3D, on approach --- */
+  // three.js is heavy, so systems.js is only fetched once the visitor is
+  // half a screen away from the car. A tab clicked before that is replayed.
+  var stage = $('.stage');
+  if (stage) {
+    var gl = false;
+    try { var cv = document.createElement('canvas'); gl = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) { /* no WebGL */ }
+    if (!gl) root.classList.add('no-webgl');
+    else {
+      stage.classList.add('is-3d');
+      var asked = false, early = null;
+      var onEarly = function (e) { var b = e.target.closest('.sel > ol > li > button'); if (b) { early = b; load3d(); } };
+      var load3d = function () {
+        if (asked) return;
+        asked = true;
+        import('./systems.js').then(function () {
+          stage.removeEventListener('click', onEarly);
+          if (early && window.__stage) early.click();
+        }).catch(function (err) { console.error(err); root.classList.add('no-webgl'); });
+      };
+      stage.addEventListener('click', onEarly);
+      if ('IntersectionObserver' in window) {
+        var sio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { sio.disconnect(); load3d(); } }, { rootMargin: '0px 0px 50% 0px' });
+        // the hero fills the first screen, so on tall windows wait for a real scroll
+        var arm = function () { removeEventListener('scroll', arm); sio.observe(stage); };
+        if (scrollY > 0) arm(); else addEventListener('scroll', arm, { passive: true });
+      } else load3d();
+    }
+  }
+
+  /* ------------------------------------- analytics, only with consent --- */
+  // Off until <meta name="ga4"> has an id. Nothing is requested from Google
+  // before the visitor accepts. Events never carry the typed car or message.
+  var gaId = ($('meta[name="ga4"]') || {}).content || '', KEY = 'atendcar-cookies', gaOn = false;
+  function choice(v) { try { if (v) localStorage.setItem(KEY, v); return localStorage.getItem(KEY); } catch (e) { return v || null; } }
+  function startGa() {
+    if (gaOn) return;
+    gaOn = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+    document.head.appendChild(t);
+  }
+  function stopGa() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^_ga/.test(n)) return;
+      var h = location.hostname, end = '=; Max-Age=0; path=/';
+      document.cookie = n + end;
+      h.split('.').forEach(function (_, i, a) { document.cookie = n + end + '; domain=.' + a.slice(i).join('.'); });
+    });
+    if (gaOn) location.reload();
+  }
+  function askCookies() {
+    if ($('.cookies')) return;
+    var box = document.createElement('section');
+    box.className = 'cookies'; box.setAttribute('aria-label', 'Cookies');
+    box.innerHTML = '<p>Podemos usar cookies do Google Analytics para saber quais partes do site ajudam mais?</p><div><button type="button" class="btn btn--ghost" data-c="nao">Recusar</button><button type="button" class="btn btn--ghost" data-c="sim">Aceitar</button></div>';
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return;
+      choice(b.dataset.c); box.remove();
+      if (b.dataset.c === 'sim') startGa(); else stopGa();
+    });
+    document.body.appendChild(box);
+  }
+  if (/^G-[A-Z0-9]{4,}$/.test(gaId)) {
+    var saved = choice();
+    if (saved === 'sim') startGa(); else if (saved !== 'nao') askCookies();
+    $$('[data-cookies]').forEach(function (b) { b.hidden = false; b.addEventListener('click', askCookies); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-local]');
+      if (a && gaOn) window.gtag('event', /^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp_click' : 'link_click', { local: a.dataset.local });
+    });
   }
 
   var sheet = $('#indice'), opener = $('#abrir-indice');

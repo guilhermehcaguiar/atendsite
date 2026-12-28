@@ -21,6 +21,7 @@ const TYPES = {
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (p.endsWith("/")) p += "index.html";
+  if (!path.extname(p)) p += ".html"; // cleanUrls, as on Vercel
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT) || /[\\/](node_modules|lab|tools)[\\/]/.test(file)) { res.writeHead(403).end(); return; }
   fs.readFile(file, (err, data) => {

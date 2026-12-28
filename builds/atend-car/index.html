@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atend-Car · Ar-condicionado e câmbio automático em Recife</title>
 <meta name="description" content="Oficina em Recife especialista em ar-condicionado automotivo e câmbio automático e CVT. Também freios e revisão. Agende pelo WhatsApp.">
+<!-- Google Analytics 4: cole aqui o código G-XXXXXXXXXX (em todas as páginas). Vazio = sem medição e sem aviso de cookies. -->
+<meta name="ga4" content="">
 <meta name="theme-color" content="#0e121a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atend-Car · Ar-condicionado e câmbio automático em Recife">
@@ -68,7 +70,7 @@
     <a href="#agendar">Agendar</a>
   </nav>
   <span class="status" data-status>Horário de Recife</span>
-  <a class="btn btn--wa" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+  <a class="btn btn--wa" data-local="barra" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
 </header>
 
 <main>
@@ -86,8 +88,9 @@
         <p class="hero__claim" data-words>Especialistas em <em>ar-condicionado</em> automotivo e <em>câmbio automático</em> e CVT.</p>
         <p class="hero__text" data-fade>Na Avenida Norte, em Recife, a Atend-Car abre e conserta os dois sistemas que pouca oficina encara. Reparamos câmbio, fazemos a troca preventiva do fluido e cuidamos do básico do seu carro: freios e revisão.</p>
         <div class="hero__actions" data-fade>
-          <a class="btn btn--wa btn--lg" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+          <a class="btn btn--wa btn--lg" data-local="topo" data-cta-main data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
           <span class="status" data-status>Horário de Recife</span>
+          <p class="fechado" data-fechado hidden></p>
         </div>
       </div>
 
@@ -276,6 +279,7 @@
             <div class="is-bad"><b>Se esperar quebrar</b><p>Mais atrito e calor, válvulas sujas, trancos e patinação. O próximo passo costuma ser abrir o câmbio.</p></div>
           </div>
           <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+          <a class="guia__mais" href="cambio-automatico">Conserto de câmbio automático em Recife<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="guia__panel" role="tabpanel" id="gp-cvt" aria-labelledby="gt-cvt" hidden>
           <div class="guia__top">
@@ -315,6 +319,7 @@
             <div class="is-bad"><b>Se esperar quebrar</b><p>Correia escorregando, polias riscadas e reparo do CVT.</p></div>
           </div>
           <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+          <a class="guia__mais" href="cambio-automatico#cvt">Conserto de CVT em Recife<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="guia__panel" role="tabpanel" id="gp-ar" aria-labelledby="gt-ar" hidden>
           <div class="guia__top">
@@ -355,6 +360,7 @@
             <div class="is-bad"><b>Se esperar quebrar</b><p>Compressor forçado e risco de travar, que é o reparo mais caro do sistema.</p></div>
           </div>
           <p class="guia__prazo"><b>Quando fazer?</b> No prazo do manual do seu carro, ou antes se aparecer algum dos sinais acima. Não sabe quando foi a última troca? A gente confere.</p>
+          <a class="guia__mais" href="ar-condicionado-automotivo">Ar-condicionado automotivo em Recife<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="guia__panel" role="tabpanel" id="gp-freios" aria-labelledby="gt-freios" hidden>
           <div class="guia__top">
@@ -440,7 +446,26 @@
 
       <div class="prev__cta" data-fade>
         <p>Não sabe quando foi a última troca? A gente confere para você.</p>
-        <a class="btn btn--wa btn--lg" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn--wa btn--lg" data-local="preventiva" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · COMO FUNCIONA (respostas confirmadas pelo dono) -->
+  <section id="como-funciona" class="como" aria-labelledby="como-t">
+    <div class="sc-wrap">
+      <p class="kicker" data-fade>Como funciona</p>
+      <h2 class="sec-title" id="como-t" data-words>Você aprova antes.</h2>
+      <ol class="passos" data-fade>
+        <li><b>Mensagem</b><span>Conte pelo WhatsApp qual é o carro e o que ele está fazendo.</span></li>
+        <li><b>Avaliação</b><span>Procuramos a causa do defeito na oficina. A avaliação é cobrada, e o valor é abatido se você fizer o serviço com a gente.</span></li>
+        <li><b>Orçamento</b><span>Você recebe o orçamento e decide. Nenhum serviço começa sem a sua aprovação.</span></li>
+        <li><b>Pagamento</b><span>Pix, dinheiro, débito ou crédito sem juros. As condições no crédito dependem do valor do serviço.</span></li>
+      </ol>
+      <div class="google" data-fade>
+        <div class="google__nota"><b>5,0</b><span>no Google, com 31 avaliações<small>em dezembro de 2026</small></span></div>
+        <blockquote class="google__fala"><p>“Sem dúvidas, a melhor oficina mecânica em que já estive na vida!”</p><footer>Henrique, avaliação no Google</footer></blockquote>
+        <a class="btn btn--ghost" data-local="avaliacoes" href="https://share.google/EIOG0hKBFEAQZEWFT" target="_blank" rel="noopener">Ver no Google</a>
       </div>
     </div>
   </section>
@@ -474,6 +499,9 @@
               <button type="button" class="chip" aria-pressed="false" data-msg="o câmbio está patinando ou demorando a engatar">Câmbio patinando</button>
               <button type="button" class="chip" aria-pressed="false" data-msg="o CVT está com solavanco ou zunido">CVT com solavanco ou zunido</button>
               <button type="button" class="chip" aria-pressed="false" data-msg="o freio está fazendo barulho ou o pedal está diferente">Freio com barulho</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="tem luz acesa no painel">Luz acesa no painel</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="tem vazamento embaixo do carro">Vazamento</button>
+              <button type="button" class="chip" aria-pressed="false" data-msg="ainda não sei dizer qual é o defeito">Não sei dizer</button>
             </div>
           </fieldset>
 
@@ -488,7 +516,8 @@
           </div>
 
           <div class="agendar__send" data-fade>
-            <a class="btn btn--wa btn--lg" id="enviar" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+            <a class="btn btn--wa btn--lg" id="enviar" data-local="formulario" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+            <p class="fechado" data-fechado hidden></p>
           </div>
         </div>
 
@@ -514,7 +543,7 @@
           </div>
           <div>
             <h3>WhatsApp</h3>
-            <p><a class="link-green" href="https://wa.me/5581992394626" target="_blank" rel="noopener">(81) 99239-4626</a></p>
+            <p><a class="link-green" data-local="contato" href="https://wa.me/5581992394626" target="_blank" rel="noopener">(81) 99239-4626</a></p>
           </div>
         </aside>
       </div>
@@ -523,7 +552,7 @@
         <div class="fim__mark" role="img" aria-label="Atend-Car"><svg viewBox="0 0 525.1 66" aria-hidden="true"><use href="#wordmark"/></svg></div>
         <div class="fim__foot">
           <span>Atend-Car · Oficina mecânica · Recife, PE</span>
-          <span>Ar-condicionado · Câmbio automático e CVT · Freios · Revisão</span>
+          <nav class="fim__links" aria-label="Páginas"><a href="ar-condicionado-automotivo">Ar-condicionado automotivo</a><a href="cambio-automatico">Câmbio automático e CVT</a><button type="button" data-cookies hidden>Cookies</button></nav>
         </div>
       </div>
     </div>
@@ -532,9 +561,9 @@
 </main>
 
 <div class="dock" id="dock">
-  <button class="btn btn--ghost btn--icon" type="button" id="abrir-indice" aria-haspopup="dialog" aria-controls="indice" aria-label="Seções"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-  <a class="btn btn--ghost btn--icon" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Miguel%20Arraes%20de%20Alencar%2C%202093%2C%20Recife%20-%20PE" target="_blank" rel="noopener" aria-label="Abrir rota no mapa"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
-  <a class="btn btn--wa" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+  <button class="btn btn--ghost btn--icon" type="button" id="abrir-indice" aria-haspopup="dialog" aria-controls="indice" aria-label="Seções"><svg aria-hidden="true"><use href="#i-menu"/></svg><span aria-hidden="true">Seções</span></button>
+  <a class="btn btn--ghost btn--icon" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Norte%20Miguel%20Arraes%20de%20Alencar%2C%202093%2C%20Recife%20-%20PE" target="_blank" rel="noopener" aria-label="Abrir rota no mapa"><svg aria-hidden="true"><use href="#i-pin"/></svg><span aria-hidden="true">Abrir rota</span></a>
+  <a class="btn btn--wa" data-local="dock" data-wa href="https://wa.me/5581992394626" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
 </div>
 
 <dialog class="sheet" id="indice" aria-label="Seções">
@@ -546,6 +575,7 @@
     <a href="#quem-somos">Quem somos</a>
     <a href="#especialidades">Especialidades</a>
     <a href="#preventiva">Manutenção preventiva</a>
+    <a href="#como-funciona">Como funciona</a>
     <a href="#agendar">Agendar</a>
   </nav>
 </dialog>
@@ -554,6 +584,5 @@
 <script>ScrollCraft.mount(document.body);</script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="site.js"></script>
-<script type="module" src="systems.js"></script>
 </body>
 </html>

@@ -22,9 +22,16 @@ serviço e o defeito do carro.
 | Endereço | Av. Norte Miguel Arraes de Alencar, 2093, Recife, PE |
 | Horário | Segunda a sexta, 8h às 17h30 · Sábado e domingo fechado |
 | WhatsApp | (81) 99239-4626 → `https://wa.me/5581992394626` |
+| Telefone fixo | Não existe mais. O (81) 3244-9526 ainda aparece em sites de terceiros: não usar |
 | Instagram | @oficinaatendcar → `https://www.instagram.com/oficinaatendcar/` |
 | Especialidades | Ar-condicionado automotivo; câmbio automático e CVT (reparo completo e manutenção preventiva com troca do fluido) |
 | Também faz | Freios e revisão básica (óleo e filtros: óleo, ar, combustível e ar-condicionado) |
+| Avaliação do defeito | Cobrada, com o valor abatido se o cliente fizer o serviço |
+| Orçamento | Sempre aprovado pelo cliente antes de o serviço começar |
+| Pagamento | Pix, dinheiro, débito e crédito sem juros (não citar número de parcelas: depende do valor) |
+| Garantia | O dono pediu para não citar |
+| Resposta fora do horário | No próximo dia útil, a partir das 8h |
+| Google | 5,0 com 31 avaliações, visto em 28/12/2026 → `https://share.google/EIOG0hKBFEAQZEWFT` |
 
 Regras de conteúdo:
 
@@ -73,6 +80,8 @@ atendsite/                      raiz do repositório
 ├── .scrollcraft.json           workspace da skill scroll-craft
 └── builds/atend-car/           O SITE (é a pasta publicada na Vercel)
     ├── index.html              todo o conteúdo e a marcação
+    ├── cambio-automatico.html  página da especialidade
+    ├── ar-condicionado-automotivo.html  página da especialidade
     ├── site.css                estilos da página
     ├── site.js                 comportamento que não é 3D
     ├── systems.js              cena 3D (ES module, three.js)
@@ -126,8 +135,17 @@ npm run verify       # em outro terminal, com o dev rodando
    horário). Camadas com leve parallax (`.hero__far`, `.hero__glyph`).
 2. `#especialidades` · **Carro em 3D** (`.stage`, uma tela de altura).
 3. `#preventiva` · **Manutenção preventiva**: guia em abas por sistema.
-4. `#agendar` · **Agendamento**: serviços, sintomas, carro, mensagem,
+4. `#como-funciona` · **Como funciona**: quatro passos (mensagem, avaliação,
+   orçamento, pagamento) e a nota do Google. Ao atualizar a nota, mude também o
+   mês, nas três páginas.
+5. `#agendar` · **Agendamento**: serviços, sintomas, carro, mensagem,
    endereço, horário, wordmark final.
+
+**Páginas por especialidade:** `cambio-automatico.html` e
+`ar-condicionado-automotivo.html` (URLs sem `.html`). Usam os mesmos `site.css`
+e `site.js`, sem 3D. `body[data-svc]` põe o serviço na mensagem do WhatsApp.
+Barra, passos, nota do Google, rodapé e dock são repetidos nas três páginas:
+mudou em uma, mude nas outras.
 
 Chrome: barra fixa (`.bar`, índice + CTA), no celular um dock inferior
 (`.dock`: seções, rota, WhatsApp) e um `<dialog>` de seções.
@@ -143,6 +161,14 @@ Chrome: barra fixa (`.bar`, índice + CTA), no celular um dock inferior
 - **API para o 3D:** `window.AtendCar.has(key)` e `.toggle(key)` marcam um
   serviço; dispara o evento `atendcar:services`.
 - **Status aberto/fechado** pelo fuso `America/Recife`, atualizado a cada minuto.
+- **Fora do horário:** `[data-fechado]` avisa quando a resposta vem.
+- **3D sob demanda:** `systems.js` só é importado quando a seção está a meia tela
+  de distância. Clique numa aba antes disso é repetido depois de carregar.
+- **Dock:** enquanto `[data-cta-main]` está na tela, o dock mostra só Seções e rota.
+- **Google Analytics 4:** desligado enquanto `<meta name="ga4">` estiver vazio (o
+  código `G-...` vai nas três páginas). Só carrega depois do aceite no aviso de
+  cookies. Eventos `whatsapp_click` e `link_click` levam só `local` (`data-local`
+  do link), nunca o carro ou a mensagem.
 - Abas do guia preventivo (`.guia__tabs`, setas do teclado), nav ativa, dock.
 
 ### 6.3 `systems.js` (cena 3D)
@@ -242,4 +268,6 @@ Registradas em ordem, durante a construção:
   caminho relativo: trocar pela URL absoluta quando houver domínio
   (comentário no `<head>` do `index.html`).
 - Feriados não entram no "aberto agora".
-- Sem analytics.
+- Falta o código do Google Analytics 4 (`G-...`).
+- Fotos reais da oficina: adiadas pelo dono.
+- Com o domínio, criar `canonical` e `sitemap.xml`.

@@ -26,7 +26,7 @@ const BROWSERS = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/brave",
 ].filter(Boolean);
 const exe = BROWSERS.find((p) => fs.existsSync(p));
 if (!exe) { console.error("Nenhum Chrome/Edge encontrado. Defina BROWSER_PATH."); process.exit(1); }
@@ -50,7 +50,8 @@ const ok = (cond, msg) => { console.log(`${cond ? "  ok " : "FAIL "} ${msg}`); i
     console.log(`\n${vp.name} ${vp.width}x${vp.height}`);
     const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, hasTouch: !!vp.mobile, isMobile: !!vp.mobile });
     const page = await ctx.newPage();
-    const errors = [];
+    const errors = [], requested = [];
+    page.on("request", (r) => requested.push(r.url()));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(URL, { waitUntil: "networkidle" });
@@ -58,6 +59,9 @@ const ok = (cond, msg) => { console.log(`${cond ? "  ok " : "FAIL "} ${msg}`); i
     await page.screenshot({ path: `${OUT}/${vp.name}-00-quem-somos.png` });
 
     ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, "sem rolagem horizontal");
+    ok(!requested.some((u) => u.includes("three.module")), "3D não carrega na abertura");
+    await jump(page, "especialidades");
+    await page.waitForFunction(() => !!window.__stage, null, { timeout: 30000 }).catch(() => {});
     ok(await page.evaluate(() => !!window.__stage), "cena 3D montada (WebGL)");
     // each builder's part() calls must match the <li> list of its system in the HTML
     const mism = await page.evaluate(() => (window.__stage ? window.__stage.subs : []).filter((s) => s.parts.length !== s.data.parts.length).map((s) => `${s.def.key} (3D ${s.parts.length}, HTML ${s.data.parts.length})`));
@@ -108,6 +112,18 @@ const ok = (cond, msg) => { console.log(`${cond ? "  ok " : "FAIL "} ${msg}`); i
     const href = decodeURIComponent(await page.getAttribute("#enviar", "href"));
     ok(href.startsWith("https://wa.me/5581992394626?text=") && href.includes("freios") && href.includes("Corolla 2018"), "mensagem do WhatsApp montada");
     await page.screenshot({ path: `${OUT}/${vp.name}-90-agendar.png` });
+
+    ok(!requested.some((u) => u.includes("googletagmanager")), "sem Analytics sem consentimento");
+
+    // speciality pages
+    for (const [slug, svc] of [["cambio-automatico", "câmbio automático ou CVT"], ["ar-condicionado-automotivo", "ar-condicionado"]]) {
+      await page.goto(URL.replace("/?lowgl", "/" + slug), { waitUntil: "networkidle" });
+      await page.waitForTimeout(1500);
+      const link = decodeURIComponent(await page.getAttribute("[data-cta-main]", "href"));
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      ok(link.includes("Serviço: " + svc) && wide <= 0, `página ${slug}: mensagem com o serviço e sem rolagem horizontal`);
+      await page.screenshot({ path: `${OUT}/${vp.name}-95-${slug}.png` });
+    }
 
     ok(errors.length === 0, `sem erros no console${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
     await ctx.close();
