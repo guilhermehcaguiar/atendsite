@@ -133,7 +133,7 @@
   syncWa();
 
   /* ----------------------------------------------- open / closed now --- */
-  // Mon-Fri 08-17, Sat 08-11, Sun closed, Recife time. Holidays unknown.
+  // Mon-Fri 08:00-17:30, Sat and Sun closed, Recife time. Holidays unknown.
   var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   function recifeNow() {
     try {
@@ -144,12 +144,11 @@
     } catch (e) { var d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
   }
   function status() {
-    var n = recifeNow(), c = n.day >= 1 && n.day <= 5 ? 1020 : n.day === 6 ? 660 : 0;
+    var n = recifeNow(), c = n.day >= 1 && n.day <= 5 ? 1050 : 0; /* 17h30; fechado sábado e domingo */
     var open = c && n.min >= 480 && n.min < c, text;
-    if (open) text = 'Aberto agora · fecha às ' + (c / 60) + 'h';
+    if (open) text = 'Aberto agora · fecha às 17h30';
     else if (c && n.min < 480) text = 'Fechado · abre hoje às 8h';
-    else if (n.day === 5) text = 'Fechado · abre sábado às 8h';
-    else if (n.day === 6 || n.day === 0) text = 'Fechado · abre segunda às 8h';
+    else if (n.day >= 5 || n.day === 0) text = 'Fechado · abre segunda às 8h';
     else text = 'Fechado · abre amanhã às 8h';
     $$('[data-status]').forEach(function (el) { el.textContent = text; el.dataset.open = open ? 'true' : 'false'; });
     $$('#horario tr').forEach(function (tr) { tr.dataset.today = tr.dataset.days.split(',').indexOf(String(n.day)) > -1 ? 'true' : 'false'; });

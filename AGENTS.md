@@ -20,7 +20,7 @@ serviço e o defeito do carro.
 |---|---|
 | Nome | Atend-Car |
 | Endereço | Av. Norte Miguel Arraes de Alencar, 2093, Recife, PE |
-| Horário | Segunda a sexta, 8h às 17h · Sábado, 8h às 11h · Domingo fechado |
+| Horário | Segunda a sexta, 8h às 17h30 · Sábado e domingo fechado |
 | WhatsApp | (81) 99239-4626 → `https://wa.me/5581992394626` |
 | Instagram | @oficinaatendcar → `https://www.instagram.com/oficinaatendcar/` |
 | Especialidades | Ar-condicionado automotivo; câmbio automático e CVT (reparo completo e manutenção preventiva com troca do fluido) |
