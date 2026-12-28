@@ -36,7 +36,9 @@ serviço e o defeito do carro.
 Regras de conteúdo:
 
 - **Nunca inventar** números (anos de mercado, carros atendidos, notas), preços,
-  depoimentos, prazos em km ou garantias. Prazos sempre "no manual do seu carro".
+  depoimentos, prazos em km ou garantias. Para "quando
+  fazer", orientar a trazer o carro para análise ou vir ao primeiro sintoma. Não
+  mandar esperar o prazo do manual (decisão do dono).
 - Não chamar de "oficina de família" (o dono pediu para tirar).
 - Feriados não são tratados no "aberto agora" porque não foram informados.
 - Os textos técnicos das peças (seção 6.3) são conhecimento mecânico geral
@@ -199,8 +201,9 @@ Chrome: barra fixa (`.bar`, índice + CTA), no celular um dock inferior
 - **Cores reais** das peças (alumínio, aço, fricção marrom, latão, pinça
   vermelha, filtro azul). A peça em foco ganha só um leve brilho verde.
 - **Desempenho:** sombras PCF com `shadowMap.autoUpdate = false`; o mapa só
-  é refeito quando algo se mexe (a órbita da câmera não muda sombras). MSAA só
-  em telas com `devicePixelRatio < 1.5`. Instâncias (`InstancedMesh`) para
+  é refeito quando algo se mexe (a órbita da câmera não muda sombras). MSAA
+  sempre ligado e densidade até 2,5x no celular e 2x no desktop; `adapt()` reduz a
+  densidade sozinho se o aparelho não der conta (o dono viu o 3D pixelado). Instâncias (`InstancedMesh`) para
   aletas, pregas, correia e partículas de gás.
 - **Sem WebGL:** `html.no-webgl` mostra os sistemas e peças como lista de texto.
 - Debug: `window.__stage` (estado: `sys`, `part`, `subs`, `user.yaw`).
@@ -254,7 +257,8 @@ Registradas em ordem, durante a construção:
 
 ## 9. Deploy (Vercel)
 
-- Importar o repositório em https://vercel.com/new
+- No ar em **https://oficinaatendcar.vercel.app** (projeto `atend-car`), conectado ao
+  GitHub: todo push na `main` publica sozinho. Configuração do projeto:
 - **Root Directory:** `builds/atend-car`
 - **Framework Preset:** Other. Build command vazio, output a própria pasta.
 - `.vercelignore` tira `tools/`, `lab/`, `node_modules/`, `package*.json` e
@@ -264,10 +268,8 @@ Registradas em ordem, durante a construção:
 
 - Dono revisar os textos técnicos das peças e do guia preventivo.
 - Teste em celular real (iPhone e Android), principalmente desempenho do 3D.
-- Domínio próprio ainda não existe. A `og:image` já existe, mas está com
-  caminho relativo: trocar pela URL absoluta quando houver domínio
-  (comentário no `<head>` do `index.html`).
+- Domínio próprio ainda não existe. Quando houver, trocar `https://oficinaatendcar.vercel.app`
+  no `<head>` das três páginas, no `sitemap.xml` e no `robots.txt`.
 - Feriados não entram no "aberto agora".
 - Falta o código do Google Analytics 4 (`G-...`).
 - Fotos reais da oficina: adiadas pelo dono.
-- Com o domínio, criar `canonical` e `sitemap.xml`.

@@ -345,6 +345,8 @@ img, svg { display: block; }
     pointer-events: none; transition: opacity 0.4s var(--ease-out); animation: nudge 2.2s var(--ease) infinite;
   }
   .stage__touch svg { width: 18px; height: 18px; }
+  .stage[data-open="true"][data-part="-1"] .info__desc { display: none; } /* overview: the room goes to the model */
+  .stage[data-open="true"] .stage__touch { opacity: 0; animation: none; } /* seen already; it would cover the parts */
   .stage__touch[data-gone="true"] { opacity: 0; animation: none; }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
 }

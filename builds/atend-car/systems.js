@@ -546,9 +546,11 @@ class Stage {
     this.cam = null; this.tmp = new THREE.Box3();
     this.introHTML = this.swap.innerHTML;
 
-    // MSAA only on low-density screens: on phones the pixel density already smooths edges
-    const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: !LOW && devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance' });
-    r.setPixelRatio(LOW ? 0.5 : Math.min(devicePixelRatio, narrow.matches ? 1.6 : 1.5));
+    // sharp first: near-native density plus MSAA. adapt() steps the density down
+    // on devices that cannot keep up.
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: !LOW, alpha: true, powerPreference: 'high-performance' });
+    r.setPixelRatio(LOW ? 0.5 : Math.min(devicePixelRatio, narrow.matches ? 2.5 : 2));
+    this.perf = { t: 0, n: -30 }; // the first frames compile shaders: not counted
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = !LOW; r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -648,6 +650,7 @@ class Stage {
     if (key === this.shown) return;
     const prevPart = this.shown ? +this.shown.split(':')[1] : -2, prevSys = this.shown ? +this.shown.split(':')[0] : -2;
     this.shown = key;
+    this.section.dataset.part = this.part;
     const sub = this.subs[this.sys];
     let html;
     if (!sub) html = this.introHTML;
@@ -729,20 +732,43 @@ class Stage {
     this.dragging = () => id !== null;
   }
 
-  fit(box, dir) {
+  // average over 45 drawn frames; slower than ~34 fps lowers the density one step
+  adapt(ms) {
+    const p = this.perf, r = this.renderer.getPixelRatio();
+    if (LOW || r <= 1.3) return;
+    if (ms > 250) return; // tab was in the background
+    if (++p.n <= 0) return;
+    p.t += ms;
+    if (p.n < 45) return;
+    if (p.t / p.n > 29) { this.renderer.setPixelRatio(Math.max(1.3, r * 0.8)); p.n = -10; } else p.n = 0;
+    p.t = 0;
+  }
+
+  // Distance and centre that make the visible meshes fill the free area. Works on
+  // the corners of every mesh, not of one big box, which left a lot of empty room.
+  fit(obj, dir) {
     const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize();
     const up = new THREE.Vector3().crossVectors(dir, right).normalize();
-    const c = box.getCenter(new THREE.Vector3());
     const tanV = Math.tan(this.camera.fov * Math.PI / 360);
     const tv = tanV * (this.area.h / this.h), th = tanV * (this.area.w / this.h);
-    let D = 0; const q = new THREE.Vector3();
-    for (let i = 0; i < 8; i++) {
-      q.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
-      D = Math.max(D, q.dot(dir) + Math.abs(q.dot(right)) / th, q.dot(dir) + Math.abs(q.dot(up)) / tv);
-    }
-    return { D, c };
+    const pts = this.pts || (this.pts = []); let n = 0;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    const q = new THREE.Vector3();
+    this.boxOf(obj, (b) => {
+      for (let i = 0; i < 8; i++) {
+        q.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z);
+        const x = q.dot(right), y = q.dot(up), z = q.dot(dir);
+        pts[n++] = x; pts[n++] = y; pts[n++] = z;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+      }
+    });
+    if (!n) return null;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+    let D = 0;
+    for (let i = 0; i < n; i += 3) D = Math.max(D, pts[i + 2] - cz + Math.abs(pts[i] - cx) / th, pts[i + 2] - cz + Math.abs(pts[i + 1] - cy) / tv);
+    return { D, c: new THREE.Vector3().addScaledVector(right, cx).addScaledVector(up, cy).addScaledVector(dir, cz) };
   }
-  boxOf(obj) {
+  boxOf(obj, each) {
     const box = new THREE.Box3();
     obj.updateMatrixWorld(true);
     obj.traverse((c) => {
@@ -750,6 +776,7 @@ class Stage {
       for (let o = c; o && o !== obj.parent; o = o.parent) if (!o.visible || o.userData.noFit) return;
       if (!c.geometry.boundingBox) c.geometry.computeBoundingBox();
       this.tmp.copy(c.geometry.boundingBox).applyMatrix4(c.matrixWorld); box.union(this.tmp);
+      if (each) each(this.tmp);
     });
     return box;
   }
@@ -802,13 +829,14 @@ class Stage {
     this.cam.yaw = lerp(this.cam.yaw, wantYaw, k); this.cam.pitch = lerp(this.cam.pitch, wantPitch, k);
     const yaw = this.cam.yaw + this.cam.idle + this.user.yaw, pitch = Math.max(-0.15, Math.min(1.1, this.cam.pitch + this.user.pitch));
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).normalize();
-    const focus = sub && sub.s > 0.2 ? this.boxOf(sub.holder) : this.boxOf(this.car.body);
-    if (!focus.isEmpty() && this.area) {
-      const f = this.fit(focus, dir);
-      let c = f.c;
+    const f = this.area && this.fit(sub && sub.s > 0.2 ? sub.holder : this.car.body, dir);
+    if (f) {
+      let c = f.c, near = 1;
       const fp = sub && this.part >= 0 ? sub.parts[this.part] : null;
-      if (fp) { const pc = this.boxOf(fp.group).getCenter(new THREE.Vector3()); c = c.clone().lerp(pc, 0.3); }
-      const D = f.D * (sub ? 1.1 : 1.06) + 0.3;
+      if (fp) { const pc = this.boxOf(fp.group).getCenter(new THREE.Vector3()); 
+        // phones have little room: walk up to the part instead of showing everything
+        c = c.clone().lerp(pc, narrow.matches ? 0.7 : 0.3); if (narrow.matches) near = 0.68; }
+      const D = f.D * near * 1.06 + (narrow.matches ? 0.1 : 0.3);
       if (!this.cam.D) { this.cam.D = D; this.cam.c.copy(c); } else { this.cam.D = lerp(this.cam.D, D, k); this.cam.c.lerp(c, k); }
     }
     this.camera.position.copy(this.cam.c).addScaledVector(dir, this.cam.D);
@@ -845,9 +873,11 @@ function boot() {
   let stage;
   try { stage = new Stage(section); } catch (err) { console.error(err); document.documentElement.classList.add('no-webgl'); return; }
   window.__stage = stage;
-  let t0 = performance.now();
+  let t0 = performance.now(), tPrev = t0;
   const loop = (now) => {
     const dt = Math.max(0, Math.min(0.05, (now - t0) / 1000)); t0 = now;
+    if (stage.visible) stage.adapt(now - tPrev);
+    tPrev = now;
     stage.frame(dt);
     requestAnimationFrame(loop);
   };

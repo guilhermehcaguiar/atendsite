@@ -4,3 +4,5 @@ tools
 package.json
 package-lock.json
 BRIEF.md
+.env*
+.gitignore
